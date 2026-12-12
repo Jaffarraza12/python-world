@@ -29,7 +29,14 @@ nested = [[1, 2, 3], ["a", "b", "c"]]
 
 # Sorting
 # numbers.sort()  
+list2 = [9, 5, 4, 3, 1, 1]
+list2.sort()
+#print(list2)
 
+
+numbers = [5, 3, 1, 4, 2]
+print(sorted(numbers))
+print(numbers)
 
 # Reverse order
  # [9, 5, 4, 3, 1, 1]
