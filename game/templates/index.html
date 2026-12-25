@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Character</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1100px; margin: 0 auto; padding: 16px; text-align: center; background: #f3f6fa; color: #1f2933; }
+    #board { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px; margin: 20px 0; }
+    #board button { padding: 8px; background: white; border: 2px solid #cbd5e0; border-radius: 10px; font-size: 16px; color: inherit; }
+    #board button:enabled { cursor: pointer; }
+    #board button:enabled:hover { border-color: #2563eb; }
+    #board img { width: 100%; display: block; margin-bottom: 6px; }
+    #questions p { margin: 10px 0; }
+    #questions button, #restart { padding: 8px 18px; margin-left: 6px; font-size: 16px; cursor: pointer; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>Guess the Character</h1>
+  <p id="message" aria-live="polite"></p>
+
+  <div id="questions" hidden>
+    {% for feature, text in questions.items() %}
+    <p id="{{ feature }}">
+      {{ text }}
+      <button onclick="sendAnswer('{{ feature }}', true)">Yes</button>
+      <button onclick="sendAnswer('{{ feature }}', false)">No</button>
+    </p>
+    {% endfor %}
+  </div>
+
+  <div id="board">
+    {% for name in characters %}
+    <button id="{{ name }}" onclick="chooseCharacter('{{ name }}')">
+      <img src="/static/images/{{ name | lower }}.svg" alt="">
+      {{ name }}
+    </button>
+    {% endfor %}
+  </div>
+
+  <button id="restart" onclick="startGame()">Start again</button>
+
+  <script>
+    const allNames = {{ characters | list | tojson }};
+    const allQuestions = {{ questions | list | tojson }};
+    let remaining = [];
+    let secret = "";
+
+    function show(id, visible) {
+      document.getElementById(id).hidden = !visible;
+    }
+
+    function setMessage(text) {
+      document.getElementById("message").textContent = text;
+    }
+
+    function startGame() {
+      remaining = allNames;
+      secret = "";
+      for (const name of allNames) {
+        show(name, true);
+        document.getElementById(name).disabled = false;
+      }
+      for (const feature of allQuestions) show(feature, true);
+      show("questions", false);
+      setMessage("Player 1: secretly click a character while Player 2 looks away.");
+    }
+
+    function chooseCharacter(name) {
+      secret = name;
+      for (const other of allNames) document.getElementById(other).disabled = true;
+      show("questions", true);
+      setMessage("Character chosen! Player 2 asks a question, Player 1 answers Yes or No.");
+    }
+
+    async function sendAnswer(feature, answer) {
+      show("questions", false);   // stops double clicks while Python is working
+      let result;
+      try {
+        const response = await fetch("/answer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ remaining: remaining, feature: feature, answer: answer })
+        });
+        if (!response.ok) throw new Error("Server error");
+        result = await response.json();
+      } catch (error) {
+        setMessage("Could not reach Python. Is game.py still running?");
+        show("questions", true);
+        return;
+      }
+
+      remaining = result.remaining;
+      for (const name of allNames) show(name, remaining.includes(name));
+      for (const id of allQuestions) show(id, result.questions.includes(id));
+
+      if (remaining.length > 1) {
+        setMessage(remaining.length + " characters left. Ask another question.");
+        show("questions", true);
+      } else if (remaining[0] === secret) {
+        setMessage("Found! The character is " + secret + ".");
+      } else {
+        setMessage("The answers lead to " + remaining[0] + ", but Player 1 chose " + secret + ". One of the answers was wrong!");
+      }
+    }
+
+    startGame();
+  </script>
+</body>
+</html>
