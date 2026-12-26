@@ -9,8 +9,8 @@ print(fruits)
 scores = [85, 90, 85, 92, 90]
 
 # Add a new score to the list
-scores.append(70)
-
+numbers.add(70)
+print(numbers)
 
 #remove from set
 fruits.remove("banana")
