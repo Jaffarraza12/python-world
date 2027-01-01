@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Files the programs create when they run
+files/study_log.json
+game/results.json
+notes.txt
+player.json
