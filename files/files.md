@@ -29,6 +29,23 @@ source .venv/bin/activate
 pip install flask pytest
 ```
 
+## If you know PHP and Laravel
+
+You have done all of this before. Only the names are new:
+
+| PHP / Laravel | Python |
+|---|---|
+| `file_get_contents($path)` | `open(path)` and then `file.read()` |
+| `file_put_contents($path, $text)` | `open(path, "w")` and then `file.write(text)` |
+| `file_put_contents($path, $text, FILE_APPEND)` | `open(path, "a")` and then `file.write(text)` |
+| `json_encode($data)` / `json_decode($text, true)` | `json.dumps(data)` / `json.loads(text)` |
+| `try { } catch (Exception $e) { }` | `try:` / `except Exception as e:` |
+| `$this->assertSame(5, $total)` in PHPUnit | `assert total == 5` in pytest |
+| `Route::post('/result', ...)` | `@app.route("/result", methods=["POST"])` |
+| `composer require` and `vendor/` | `pip install` and `.venv/` |
+
+One difference to watch: PHP gives you a warning and `false` when a file is missing. Python stops with an error, so you must catch it.
+
 ---
 
 # Lesson

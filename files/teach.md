@@ -6,6 +6,8 @@ Finish [files.md](files.md) yourself before you teach this. The class covers the
 
 **Learners should already know:** variables, lists, dictionaries, loops, functions and `try` / `except`.
 
+This is not a first Python class. If your learners are new to those topics, teach them first with the notes already in this repository, and come back to this class later.
+
 **They need:** Python, a code editor, and pytest (`pip install pytest`). Ask them to install these before the class.
 
 ## Plan
