@@ -46,6 +46,7 @@
     const allQuestions = {{ questions | list | tojson }};
     let remaining = [];
     let secret = "";
+    let questionsAsked = 0;
 
     function show(id, visible) {
       document.getElementById(id).hidden = !visible;
@@ -58,6 +59,7 @@
     function startGame() {
       remaining = allNames;
       secret = "";
+      questionsAsked = 0;
       for (const name of allNames) {
         show(name, true);
         document.getElementById(name).disabled = false;
@@ -91,6 +93,7 @@
         return;
       }
 
+      questionsAsked += 1;
       remaining = result.remaining;
       for (const name of allNames) show(name, remaining.includes(name));
       for (const id of allQuestions) show(id, result.questions.includes(id));
@@ -99,9 +102,26 @@
         setMessage(remaining.length + " characters left. Ask another question.");
         show("questions", true);
       } else if (remaining[0] === secret) {
-        setMessage("Found! The character is " + secret + ".");
+        await saveResult();
       } else {
         setMessage("The answers lead to " + remaining[0] + ", but Player 1 chose " + secret + ". One of the answers was wrong!");
+      }
+    }
+
+    async function saveResult() {
+      const found = "Found! The character is " + secret + ". Questions asked: " + questionsAsked + ".";
+      setMessage(found);
+      try {
+        const response = await fetch("/result", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ character: secret, questions_asked: questionsAsked })
+        });
+        if (!response.ok) throw new Error("Server error");
+        const data = await response.json();
+        setMessage(found + " Best so far: " + data.best.questions_asked + " (" + data.best.character + ").");
+      } catch (error) {
+        setMessage(found + " This result was not saved.");
       }
     }
 
