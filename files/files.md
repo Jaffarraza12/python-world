@@ -6,8 +6,8 @@ By the end of this week, your guessing game will save every result to a file and
 
 | Time | What you do |
 |---|---|
-| **Lesson, 2 hours** | Parts 1 to 4, about 30 minutes each |
-| **Practice, 3 hours** | Exercises (1 hour), then the game (2 hours) |
+| **Learn, 3 hours** | Parts 1 to 4 (80 minutes), exercises (40 minutes), then the game (1 hour) |
+| **Teach, 2 hours** | Teach parts 1 to 4 to your class with [teach.md](teach.md) |
 
 ## Setup
 
@@ -136,7 +136,7 @@ You should see `3 passed`.
 
 # Practice
 
-## Exercises (1 hour)
+## Exercises (40 minutes)
 
 Open [exercises.py](exercises.py) and write the three functions. Check your answers:
 
@@ -155,7 +155,7 @@ All 6 tests fail at the start. You are finished when you see `6 passed`. Do one 
 
 </details>
 
-## Add it to your game (2 hours)
+## Add it to your game (1 hour)
 
 The web page is ready: when a game ends, it sends the result to `/result`. Python does not have that route yet, so the page says "This result was not saved." You will fix that.
 
@@ -186,7 +186,7 @@ Open http://localhost:5001 and finish a game. Stop the program, start it again a
 
 ## Check yourself
 
-Answer these without looking back:
+Answer these out loud without looking back. If you can explain them in your own words, you are ready to teach them. The answers are in [teach.md](teach.md).
 
 1. What does mode `"w"` do to a file that already has content?
 2. Why can't you append to a JSON list with mode `"a"`?
