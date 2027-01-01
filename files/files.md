@@ -103,6 +103,12 @@ You can't add to a JSON list with mode `"a"`, because the file would become `[..
 
 **Try it:** open `player.json` in your editor and delete the last `}`. Run only the part that loads the file. What is the name of the error?
 
+**Practise more:** [json_practice.py](json_practice.py) loads [students.json](students.json), adds and appends data, and saves it again. It ends with four small tasks for you.
+
+```bash
+python files/json_practice.py
+```
+
 ## Part 3: When the file is not there
 
 The first time your program runs, there is no file to read, so `open()` raises `FileNotFoundError`. You already know `try` and `except`:

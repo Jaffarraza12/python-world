@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Sara",
+    "age": 21,
+    "skills": ["html", "css"],
+    "active": true
+  },
+  {
+    "name": "Omar",
+    "age": 24,
+    "skills": ["php"],
+    "active": false
+  },
+  {
+    "name": "Hana",
+    "age": 19,
+    "skills": [],
+    "active": true
+  }
+]
